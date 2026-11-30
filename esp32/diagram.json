@@ -1,0 +1,117 @@
+
+{
+  "version": 1,
+  "author": "SmartFarm",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 20,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -130,
+      "left": 240,
+      "attrs": {
+        "temperature": "29",
+        "humidity": "70"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soil",
+      "top": 130,
+      "left": 280,
+      "attrs": {
+        "value": "500"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -130,
+      "left": -170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pump",
+      "top": 270,
+      "left": -140,
+      "attrs": {
+        "color": "green",
+        "label": "PUMP"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": 270,
+      "left": -30,
+      "attrs": {
+        "color": "blue",
+        "label": "FAN"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "light",
+      "top": 270,
+      "left": 80,
+      "attrs": {
+        "color": "yellow",
+        "label": "LIGHT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 350,
+      "left": -140,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 350,
+      "left": -30,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 350,
+      "left": 80,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    ["dht:VCC", "esp:3V3", "red"],
+    ["dht:GND", "esp:GND.1", "black"],
+    ["dht:SDA", "esp:15", "green"],
+
+    ["soil:VCC", "esp:3V3", "red"],
+    ["soil:GND", "esp:GND.1", "black"],
+    ["soil:SIG", "esp:34", "green"],
+
+    ["ldr:VCC", "esp:3V3", "red"],
+    ["ldr:GND", "esp:GND.1", "black"],
+    ["ldr:AO", "esp:35", "green"],
+
+    ["pump:A", "esp:26", "green"],
+    ["pump:C", "r1:1", "black"],
+    ["r1:2", "esp:GND.2", "black"],
+
+    ["fan:A", "esp:27", "blue"],
+    ["fan:C", "r2:1", "black"],
+    ["r2:2", "esp:GND.2", "black"],
+
+    ["light:A", "esp:25", "yellow"],
+    ["light:C", "r3:1", "black"],
+    ["r3:2", "esp:GND.2", "black"]
+  ]
+}
