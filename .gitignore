@@ -1,8 +1,35 @@
+# Dependencies
 node_modules/
-.expo/
-dist/
-build/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Expo
+.expo/
+.expo-shared/
+
+# Build
+dist/
+build/
+
+# Logs
 *.log
+
+# Database backups
+backups/
+*.sql
+
+# Backup files
+*.bak*
+*.zip
+
+# Credentials
+secrets.h
+*.key
+*.pem
+
+# Operating system
+.DS_Store
+Thumbs.db
