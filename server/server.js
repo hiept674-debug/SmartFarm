@@ -17,6 +17,8 @@ const authRoutes = require("./src/routes/authRoutes");
 const {
   authenticate
 } = require("./src/middlewares/authMiddleware");
+const swaggerUi = require("swagger-ui-express");
+const swaggerDocument = require("./src/config/swagger");
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -37,7 +39,46 @@ app.get('/api/health', (req, res) => {
         message: 'SmartFarm Server is running'
     });
 });
+// ==============================
+// SWAGGER API DOCUMENTATION
+// ==============================
 
+app.get("/api-docs.json", (req, res) => {
+  res.json(swaggerDocument);
+});
+
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerDocument, {
+    explorer: true,
+
+    customSiteTitle: "SmartFarm API Documentation",
+
+    customCss: `
+      .swagger-ui .topbar {
+        background-color: #166534;
+      }
+
+      .swagger-ui .info .title {
+        color: #166534;
+      }
+    `,
+
+    swaggerOptions: {
+      persistAuthorization: false,
+      docExpansion: "list",
+      filter: true,
+      displayRequestDuration: true,
+    },
+  })
+);
+
+// Chuyen trang chu den Swagger UI
+
+app.get("/", (req, res) => {
+  res.redirect("/api-docs/");
+});
 // API tai khoan
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
